@@ -2,9 +2,39 @@
 
 {% set active_page = "home" %}
 
-{% block title %}Home{% endblock %}
+{% block title %}home{% endblock %}
 
 {% block content %}
     <!--page content-->
-    <h1>Home Page</h1>
+  <!DOCTYPE html>
+<html>
+  <head>
+    <title></title>
+  </head>
+  <body>
+	<h1>Mnemonic Password Generator</h1>
+
+    <form action='/response'>
+      <label for="color">What is your favorite color?</label>
+      <br>
+      <input type="text" name="color" id="color">
+      <br><br>
+      
+      <label for="num">What number do you want to multiply by 2?</label>
+      <br>
+      <input type="number" name="multNum" id="num" required>
+      <br><br>
+      <input type="submit">
+    </form>
+
+  </body>
+</html>
+	
 {% endblock %}
+
+
+
+https://www.w3schools.com/<meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
