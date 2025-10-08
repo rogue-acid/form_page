@@ -1,11 +1,15 @@
-<!DOCTYPE html>
-<html>
-  <head>
-    <title>Response</title>
-  </head>
-  <body>
-    <h1>Response:</h1>
-    <p>{{ response1 }}</p>
-    <p>{{ response2 }}</p>
-  </body>
-</html>
+{% extends "layout.html" %}
+
+{% set active_page = "home" %}
+
+{% block title %}home{% endblock %}
+
+{% block content %}
+
+	   <!--page content-->
+
+    <h1 class="response">Generated Password</h1>
+    <p class="response">{{ response1 }}</p>
+
+
+{% endblock %}
