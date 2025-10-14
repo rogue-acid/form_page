@@ -15,10 +15,30 @@ def render_page1():
 
 @app.route("/response")
 def render_response():
-    color = request.args['color'] 
-    num = int(request.args['num'])
-   
-    reply1 = str(num) + color
+    
+    nums = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
+    nums_letters = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n", "o", "p", "q", "r", "s", "t", "u", "v", "w", "x", "y", "z"]
+    nums_letters_special_characters = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n", "o", "p", "q", "r", "s", "t", "u", "v", "w", "x", "y", "z", "*", "%", "$", "#", "!", "^"]
+    nums_special_characters = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "*", "%", "$", "#", "!", "^"]
+    
+    password_length = request.args['length']
+    special_characters = "special_characters" in request.args
+    letters = "letters" in request.args
+    
+    password = ""
+    
+    for i in range(int(password_length)):
+        if not special_characters and not letters:
+            password += random.choice(nums)
+        elif not special_characters and letters:
+            password += random.choice(nums_letters)
+        elif special_characters and not letters:
+            password += random.choice(nums_special_characters)
+        elif special_characters and letters:
+            password += random.choice(nums_letters_special_characters)
+
+    
+    reply1 = password
     return render_template('response.html', response1 = reply1)
 
 @app.route("/response2")

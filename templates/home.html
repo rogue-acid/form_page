@@ -12,15 +12,19 @@
 	<h1>Password Generator</h1>
 
     <form action='/response'>
-      <label for="color">What is your favorite color?</label>
+      <label for="length">How many character should your password be?</label>
       <br>
-      <input type="text" name="color" id="color">
+      <input type="text" name="length" id="length">
       <br><br>
-      
-      <label for="num">What is your favorite number?</label>
-      <br>
-      <input type="number" name="num" id="num" required>
-      <br><br>
+	  
+	   <label>
+            <input type="checkbox" name="letters"> Do you want letters in your password?
+       </label><br>
+		
+	   <label>
+            <input type="checkbox" name="special_characters"> Do you want special characters in your password?
+       </label><br>
+    
       <input type="submit">
     </form>
 	
