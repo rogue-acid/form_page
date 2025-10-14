@@ -23,16 +23,26 @@ def render_response():
 
 @app.route("/response2")
 def render_response2():
-    sentence = request.args['sentence'] 
-    while loop == true:
-        white_space_index = sentence.find(' ')
-        if white_space_index == -1:
-            break;
-        elif 
+    sentence = request.args['sentence'].split()
+    mnemonic_sentence = ""
+    
+    for word in sentence:
+        
+        if not word.isalpha() and word.isalnum() and not word.isdigit():
+            mnemonic_sentence += word
+        elif not word.isalnum():
+            mnemonic_sentence += word
+        elif word.isalpha():
+            mnemonic_sentence += word[0].capitalize()
+        elif word.isdigit():
+             mnemonic_sentence += word
+        
+        
+            
+            
     
     
-    #mnemonic_sentence = sentence.slice
-    reply2 = sentence
+    reply2 = mnemonic_sentence
     return render_template('response2.html', response2 = reply2)
     
 if __name__=="__main__":
